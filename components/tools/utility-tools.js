@@ -147,40 +147,4 @@ export function EmiCalculatorTool() {
   );
 }
 
-export function CurrencyConverterTool() {
-  const [amount, setAmount] = useState('100');
-  const [fromCurrency, setFromCurrency] = useState('USD');
-  const [toCurrency, setToCurrency] = useState('EUR');
-  const { loading, error, result, run } = useToolRequest();
-
-  return (
-    <ToolPanel>
-      <NumberField label="Amount" value={amount} onChange={setAmount} />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block">
-          <span className="label-text">From</span>
-          <input value={fromCurrency} onChange={(e) => setFromCurrency(e.target.value.toUpperCase())} className="input-field" />
-        </label>
-        <label className="block">
-          <span className="label-text">To</span>
-          <input value={toCurrency} onChange={(e) => setToCurrency(e.target.value.toUpperCase())} className="input-field" />
-        </label>
-      </div>
-      <ToolActions>
-        <PrimaryButton
-          onClick={() => run(() => api.convertCurrency(amount, fromCurrency, toCurrency))}
-          disabled={loading}
-        >
-          Convert Currency
-        </PrimaryButton>
-      </ToolActions>
-      <ToolLoading loading={loading} text="Fetching live rates..." />
-      <ToolError message={error} />
-      {result && (
-        <p className="animate-fade-in text-sm text-body">
-          Result: <strong>{result.result}</strong> (rate {result.rate}, {result.date})
-        </p>
-      )}
-    </ToolPanel>
-  );
-}
+export { default as CurrencyConverterTool } from './CurrencyConverterTool';

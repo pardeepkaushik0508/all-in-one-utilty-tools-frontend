@@ -2,6 +2,7 @@ import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from 'next/font/goog
 import { Toaster } from 'react-hot-toast';
 import PageLoader from '../components/PageLoader';
 import { SiteConfigProvider } from '../context/SiteConfigContext';
+import { AuthProvider } from '../context/AuthContext';
 import { ThemeProvider } from '../context/ThemeContext';
 import usePageLoader from '../hooks/usePageLoader';
 import { fetchRemoteSiteConfig } from '../utils/cms/siteConfig';
@@ -41,16 +42,18 @@ export default function App({ Component, pageProps }) {
   return (
     <ThemeProvider>
       <SiteConfigProvider siteConfig={pageProps.siteConfig}>
-        <div className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans`}>
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              className: 'toast-message',
-              duration: 3500
-            }}
-          />
-          <AppContent Component={Component} pageProps={pageProps} />
-        </div>
+        <AuthProvider>
+          <div className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans`}>
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                className: 'toast-message',
+                duration: 3500
+              }}
+            />
+            <AppContent Component={Component} pageProps={pageProps} />
+          </div>
+        </AuthProvider>
       </SiteConfigProvider>
     </ThemeProvider>
   );

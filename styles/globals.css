@@ -2227,3 +2227,451 @@ html[data-theme='dark'] {
     backdrop-filter: none !important;
   }
 }
+
+/* Currency converter (XE-style layout) */
+.currency-converter-panel {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.currency-converter-print {
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.currency-converter-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .currency-converter-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .currency-swap-col {
+    order: 3;
+    justify-content: center;
+  }
+}
+
+.currency-converter-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.currency-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg-elevated);
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  min-height: 2.75rem;
+}
+
+.currency-select-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.currency-select-code {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.currency-select-name {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.currency-select-flag {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.currency-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.currency-select-chevron {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.currency-amount-input,
+.currency-result-output {
+  width: 100%;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.35rem 0;
+  border: none;
+  border-bottom: 2px solid var(--text-heading);
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.03));
+  color: var(--text-heading);
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+.currency-result-output {
+  display: block;
+  min-height: 2.5rem;
+}
+
+.currency-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.currency-quick-link {
+  font-size: 0.8125rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.currency-quick-link:hover,
+.currency-quick-link-active {
+  color: var(--text-heading);
+  font-weight: 600;
+}
+
+.currency-swap-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2.25rem;
+}
+
+.currency-swap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: #059669;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.currency-swap-btn:hover {
+  background: var(--accent-subtle);
+  transform: scale(1.05);
+}
+
+.currency-converter-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 640px) {
+  .currency-converter-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+.currency-meta-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.currency-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  font-size: 0.65rem;
+  cursor: help;
+}
+
+.currency-date-control {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.currency-date-nav {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--bg-elevated);
+  color: var(--text-body);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.currency-date-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.currency-date-label {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.currency-date-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.currency-date-text {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-heading);
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.currency-rate-select {
+  width: 100%;
+  max-width: 10rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--bg-elevated);
+  color: var(--text-heading);
+  font-size: 0.875rem;
+}
+
+.currency-advanced-data {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.currency-advanced-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.currency-advanced-grid dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.currency-advanced-grid dd {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin: 0.15rem 0 0;
+}
+
+.currency-converter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-subtle, rgba(0, 0, 0, 0.02));
+}
+
+.currency-footer-link {
+  font-size: 0.8125rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.currency-print-btn {
+  text-decoration: none;
+}
+
+@media print {
+  .currency-converter-footer,
+  .currency-swap-btn,
+  .currency-quick-links,
+  .tool-actions {
+    display: none !important;
+  }
+}
+
+/* Auth pages */
+.auth-shell {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.auth-shell-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.auth-shell-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+
+.auth-shell-orb--1 {
+  width: 280px;
+  height: 280px;
+  top: 10%;
+  left: 10%;
+  background: var(--accent);
+}
+
+.auth-shell-orb--2 {
+  width: 220px;
+  height: 220px;
+  bottom: 10%;
+  right: 10%;
+  background: #8b5cf6;
+}
+
+.auth-shell-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.auth-shell-brand {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auth-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.auth-brand-text {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.auth-card {
+  padding: 1.75rem;
+}
+
+.auth-card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.auth-card-subtitle {
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.auth-shell-footer {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.retention-notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-subtle);
+  color: var(--text-body);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.history-table {
+  border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.history-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}

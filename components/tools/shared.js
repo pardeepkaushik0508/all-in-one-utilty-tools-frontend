@@ -1,10 +1,18 @@
 import { useState } from 'react';
 import ProgressBar from '../pdf/ProgressBar';
+import RetentionNotice from '../auth/RetentionNotice';
 import useSimulatedProgress from '../../hooks/useSimulatedProgress';
 import { resolveApiUrl } from '../../utils/apiBase';
 
-export function ToolPanel({ children, className = '' }) {
-  return <div className={`card tool-panel space-y-4 ${className}`.trim()}>{children}</div>;
+export function ToolPanel({ children, className = '', showRetentionNotice = false }) {
+  return (
+    <div className={`card tool-panel space-y-4 ${className}`.trim()}>
+      {showRetentionNotice && (
+        <RetentionNotice />
+      )}
+      {children}
+    </div>
+  );
 }
 
 export function ToolActions({ children }) {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useSiteConfig } from '../context/SiteConfigContext';
+import { useAuth } from '../context/AuthContext';
 import NavMegaMenu from './NavMegaMenu';
 import ThemeToggle from './ThemeToggle';
 
@@ -35,6 +36,7 @@ function mapNavigationLinks(navigation) {
 export default function Navbar() {
   const router = useRouter();
   const { navigation } = useSiteConfig();
+  const { authed, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const megaRef = useRef(null);
@@ -152,6 +154,14 @@ export default function Navbar() {
             )}
 
             <ThemeToggle className="ml-1" />
+            {authed ? (
+              <>
+                <Link href="/dashboard" className="nav-pill hidden lg:inline-flex">Dashboard</Link>
+                <button type="button" className="nav-pill hidden lg:inline-flex" onClick={logout}>Sign out</button>
+              </>
+            ) : (
+              <Link href="/login" className="nav-pill hidden lg:inline-flex">Sign in</Link>
+            )}
             <Link href={cta.href || '/#tools'} className="btn-primary btn-nav-cta ml-2">
               {cta.label || 'Explore Tools'}
             </Link>
@@ -229,6 +239,20 @@ export default function Navbar() {
                 All Tools
               </Link>
               <div className="grid grid-cols-2 gap-2 px-2 pt-2">
+                {authed ? (
+                  <>
+                    <Link href="/dashboard" className="btn-secondary w-full !justify-center !text-xs" onClick={() => setMenuOpen(false)}>
+                      Dashboard
+                    </Link>
+                    <button type="button" className="btn-secondary w-full !justify-center !text-xs" onClick={() => { logout(); setMenuOpen(false); }}>
+                      Sign out
+                    </button>
+                  </>
+                ) : (
+                  <Link href="/login" className="btn-secondary w-full !justify-center !text-xs col-span-2" onClick={() => setMenuOpen(false)}>
+                    Sign in
+                  </Link>
+                )}
                 <Link href="/blog" className="btn-secondary w-full !justify-center !text-xs" onClick={() => setMenuOpen(false)}>
                   Blog
                 </Link>

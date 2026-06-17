@@ -16,7 +16,7 @@ import {
   buildHowToSchema,
   buildSoftwareApplicationSchema
 } from '../../utils/seo/schema';
-import { findToolBySlug, tools } from '../../utils/tools';
+import { ToolHistoryProvider } from '../../context/ToolHistoryContext';
 import { getCategoryMeta } from '../../utils/categoryMeta';
 import { getCategoryHref } from '../../utils/siteStats';
 
@@ -80,6 +80,9 @@ export default function ToolPage({ tool, seo, toolSetting = null }) {
     buildHowToSchema(tool, seo.howItWorks)
   ].filter(Boolean);
 
+  const FILE_TOOL_CATEGORIES = new Set(['PDF Tools', 'Image Tools', 'Video & Audio Tools']);
+  const isFileTool = FILE_TOOL_CATEGORIES.has(tool.category);
+
   return (
     <Layout
       title={seo.metaTitle || tool.name}
@@ -122,7 +125,9 @@ export default function ToolPage({ tool, seo, toolSetting = null }) {
             </p>
           </div>
         ) : (
-          <ToolRenderer />
+          <ToolHistoryProvider toolName={tool.name} isFileTool={isFileTool}>
+            <ToolRenderer />
+          </ToolHistoryProvider>
         )}
       </section>
 

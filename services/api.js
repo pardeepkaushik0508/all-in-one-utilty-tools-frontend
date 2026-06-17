@@ -330,5 +330,5 @@ export const convertUnit = (payload) => postJson('/api/utility/unit-convert', pa
 export const calculateAge = (birthDate) => postJson('/api/utility/age', { birthDate });
 export const calculateEmi = (principal, annualRate, tenureMonths) =>
   postJson('/api/utility/emi', { principal, annualRate, tenureMonths });
-export const convertCurrency = (amount, fromCurrency, toCurrency) =>
-  postJson('/api/utility/currency', { amount, fromCurrency, toCurrency });
+export const convertCurrency = (amount, fromCurrency, toCurrency, { date, rateAdjustment } = {}) =>
+  postJson('/api/utility/currency', { amount, fromCurrency, toCurrency, date, rateAdjustment });

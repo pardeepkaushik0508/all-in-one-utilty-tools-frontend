@@ -36,7 +36,10 @@ export function PasswordGeneratorTool() {
         Include symbols
       </label>
       <ToolActions>
-        <PrimaryButton onClick={() => run(() => api.generatePassword(length, useSymbols))} disabled={loading}>
+        <PrimaryButton
+          onClick={() => run(() => api.generatePassword(length, useSymbols), { toolName: 'Password Generator', savePassword: true })}
+          disabled={loading}
+        >
           Generate Password
         </PrimaryButton>
       </ToolActions>
