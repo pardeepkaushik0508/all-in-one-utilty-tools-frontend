@@ -27,6 +27,8 @@ Or use the included `render.yaml` blueprint.
 
 ## Git remote
 
+Must use the **pardeepkaushik0508** GitHub account (`gh auth login`). Push scripts will fail if logged in as any other user.
+
 ```bash
 git remote add origin https://github.com/pardeepkaushik0508/all-in-one-utilty-tools-frontend.git
 ```
