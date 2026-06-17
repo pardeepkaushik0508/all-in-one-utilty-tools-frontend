@@ -364,10 +364,12 @@ export default function ImageToolShell({ config }) {
 
       <ToolLoading
         loading={isProcessing}
-        text={
+        text="Processing image"
+        realProgress={config.clientOp === 'bg-remove' || config.serverOp === 'bg-remove'}
+        progress={
           progressPct > 0 && (config.clientOp === 'bg-remove' || config.serverOp === 'bg-remove')
-            ? `Removing background… ${progressPct}%`
-            : 'Processing image...'
+            ? progressPct
+            : undefined
         }
       />
       <ToolError message={error || clientError} />

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import MediaUploadZone from '../MediaUploadZone';
 import PageThumbnailGrid from '../pdf/PageThumbnailGrid';
-import ProgressBar from '../pdf/ProgressBar';
 import useToolRequest from '../../hooks/useToolRequest';
 import * as api from '../../services/api';
 import {
@@ -177,8 +176,6 @@ export function CreatePdfTool() {
         </>
       )}
 
-      {uploadProgress > 0 && <ProgressBar value={uploadProgress} label="Generating PDF..." />}
-
       <ToolActions>
         <PrimaryButton onClick={handleCreate} disabled={loading}>
           Create PDF
@@ -186,7 +183,11 @@ export function CreatePdfTool() {
         <DownloadLink url={result?.downloadUrl} filename={result?.downloadFilename} />
       </ToolActions>
 
-      <ToolLoading loading={loading} text="Generating PDF..." />
+      <ToolLoading
+        loading={loading}
+        text="Generating PDF"
+        progress={uploadProgress > 0 ? uploadProgress : undefined}
+      />
       <ToolError message={error} />
       <ToolSuccess message={result?.message} />
     </ToolPanel>

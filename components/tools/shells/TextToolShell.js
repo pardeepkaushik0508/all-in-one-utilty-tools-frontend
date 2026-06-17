@@ -8,6 +8,7 @@ import {
   TextAreaField,
   ToolActions,
   ToolError,
+  ToolLoading,
   ToolPanel,
   ToolSuccess
 } from '../shared';
@@ -131,6 +132,8 @@ export default function TextToolShell({ config }) {
       )}
 
       <ToolError message={error} />
+
+      <ToolLoading loading={processing} text={config.loadingText || 'Generating result'} />
 
       {config.mode === 'live-stats' && stats && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

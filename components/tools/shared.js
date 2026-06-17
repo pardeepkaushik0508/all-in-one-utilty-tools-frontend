@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import LoadingSpinner from '../LoadingSpinner';
+import ProgressBar from '../pdf/ProgressBar';
+import useSimulatedProgress from '../../hooks/useSimulatedProgress';
 import { resolveApiUrl } from '../../utils/apiBase';
 
 export function ToolPanel({ children, className = '' }) {
@@ -99,9 +100,27 @@ export function ToolSuccess({ message }) {
   return <div className="alert-success animate-fade-in">{message}</div>;
 }
 
-export function ToolLoading({ loading, text }) {
-  if (!loading) return null;
-  return <div className="animate-fade-in"><LoadingSpinner text={text} /></div>;
+export function ToolLoading({ loading, text = 'Processing', progress, realProgress = false }) {
+  const simulated = useSimulatedProgress(loading);
+  const hasExternal = progress != null && progress > 0;
+  let displayed = simulated;
+  if (hasExternal) {
+    displayed = realProgress ? progress : Math.max(progress, loading ? simulated : progress);
+  }
+  const visible = loading || displayed > 0;
+
+  if (!visible) return null;
+
+  const label = String(text)
+    .replace(/\s*\.{3}$/, '')
+    .replace(/\s*…$/, '')
+    .replace(/\s+\d+%$/, '');
+
+  return (
+    <div className="animate-fade-in">
+      <ProgressBar value={Math.round(displayed)} label={label} />
+    </div>
+  );
 }
 
 export function DownloadTextButton({ text, filename = 'result.txt' }) {

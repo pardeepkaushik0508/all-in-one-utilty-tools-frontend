@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import MediaUploadZone from '../MediaUploadZone';
 import PageThumbnailGrid from '../pdf/PageThumbnailGrid';
-import ProgressBar from '../pdf/ProgressBar';
 import useToolRequest from '../../hooks/useToolRequest';
 import * as api from '../../services/api';
 import {
@@ -172,8 +171,6 @@ export function ScanToPdfTool() {
         </div>
       )}
 
-      {progress > 0 && <ProgressBar value={progress} label="Building scanned PDF..." />}
-
       <ToolActions>
         <PrimaryButton onClick={handleScan} disabled={loading}>
           Convert to PDF
@@ -181,7 +178,11 @@ export function ScanToPdfTool() {
         <DownloadLink url={result?.downloadUrl} filename={result?.downloadFilename} />
       </ToolActions>
 
-      <ToolLoading loading={loading} text="Processing scans..." />
+      <ToolLoading
+        loading={loading}
+        text="Building scanned PDF"
+        progress={progress > 0 ? progress : undefined}
+      />
       <ToolError message={error} />
       <ToolSuccess message={result?.message} />
     </ToolPanel>
